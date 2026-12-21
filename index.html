@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f2f0e8">
+  <meta name="description" content="Локальная учебная информационная система учёта демонстрационного оборудования.">
+  <title>Реестр оборудования — ПП.06</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#main" aria-label="Реестр оборудования — главная">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 44 44" role="img" focusable="false">
+            <path d="M5 5.5h34v33H5z" fill="none" stroke="currentColor" stroke-width="1.2"/>
+            <path d="M12 14h20M12 22h20M12 30h12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"/>
+            <path d="M29 27.5l4 4 5-7" fill="none" stroke="#a34f36" stroke-width="1.7"/>
+          </svg>
+        </span>
+        <span class="brand-copy">
+          <strong>Реестр оборудования</strong>
+          <small>ПП.06 / сопровождение информационных систем</small>
+        </span>
+      </a>
+      <div class="topbar-right">
+        <span class="environment-pill"><span class="status-dot" aria-hidden="true"></span>Локальная среда</span>
+        <span class="version-pill">Сборка 0.4</span>
+        <div class="user-chip" id="userChip" hidden>
+          <span class="user-avatar" id="userAvatar">—</span>
+          <span class="user-meta"><strong id="userName">—</strong><small id="userRole">—</small></span>
+          <button class="button button-quiet button-small" id="logoutBtn" type="button">Выйти</button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main" class="main-area">
+      <section id="loginScreen" class="login-layout" aria-labelledby="loginTitle">
+        <div class="login-intro" data-reveal>
+          <div class="eyebrow"><span>Производственная практика</span><i aria-hidden="true"></i><span>ПП.06</span></div>
+          <p class="hero-overline">Информационная система / реестр</p>
+          <h1 id="loginTitle">Учёт<br><em>оборудования</em></h1>
+          <p class="hero-description">Локальный учебный прототип для ведения перечня оборудования, фиксации изменений и проверки основных операций сопровождения.</p>
+
+          <figure class="inventory-drawing" aria-label="Схематичное изображение структуры реестра">
+            <svg viewBox="0 0 540 170" role="img" aria-hidden="true">
+              <g fill="none" stroke="#b9b4a8" stroke-width="1">
+                <path d="M8 20H532M8 75H532M8 130H532" />
+                <path d="M8 10V151M532 10V151" />
+                <path d="M88 20V130M266 20V130M444 20V130" stroke-dasharray="3 5" />
+              </g>
+              <g fill="#f8f6ef" stroke="#77796f" stroke-width="1.2">
+                <rect x="28" y="34" width="124" height="26" />
+                <rect x="178" y="34" width="162" height="26" />
+                <rect x="365" y="34" width="142" height="26" />
+                <rect x="28" y="88" width="162" height="26" />
+                <rect x="216" y="88" width="114" height="26" />
+                <rect x="356" y="88" width="151" height="26" />
+              </g>
+              <g fill="none" stroke="#a34f36" stroke-width="2">
+                <path d="M43 47h18m8 0h8M196 47h34m9 0h9M383 47h28m9 0h9" />
+                <path d="M43 101h42m8 0h8M232 101h24m8 0h24M374 101h18m8 0h9" />
+              </g>
+              <g fill="#77796f" font-family="IBM Plex Mono, monospace" font-size="9">
+                <text x="28" y="16">01 / КАРТОЧКА</text>
+                <text x="178" y="16">02 / ПАРАМЕТРЫ</text>
+                <text x="365" y="16">03 / СОСТОЯНИЕ</text>
+                <text x="28" y="147">РЕЕСТР</text>
+                <text x="446" y="147">6 ПОЗИЦИЙ</text>
+              </g>
+            </svg>
+            <figcaption><span>Схема карточки оборудования</span><span>демонстрационные данные / 01—06</span></figcaption>
+          </figure>
+
+          <div class="hero-foot">
+            <span>09.02.07 / Информационные системы и программирование</span>
+            <span>Курс 03</span>
+          </div>
+        </div>
+
+        <aside class="login-card" data-reveal>
+          <div class="login-card-head">
+            <span class="section-kicker">Доступ к системе</span>
+            <span class="login-index">00 / 01</span>
+          </div>
+          <h2>Вход в реестр</h2>
+          <p class="muted">Введите учебные учётные данные.</p>
+          <form id="loginForm" novalidate>
+            <label class="field-label" for="loginName">Логин</label>
+            <input id="loginName" name="username" type="text" autocomplete="username" required maxlength="40" placeholder="Например, admin">
+            <label class="field-label" for="loginPassword">Пароль</label>
+            <input id="loginPassword" name="password" type="password" autocomplete="current-password" required maxlength="100" placeholder="Введите пароль">
+            <div id="loginMessage" class="form-message" role="alert" aria-live="polite"></div>
+            <button class="button button-primary button-wide" id="loginSubmit" type="submit">Продолжить <span aria-hidden="true">↗</span></button>
+          </form>
+          <div class="demo-accounts">
+            <strong>Учебные роли</strong>
+            <div class="account-row"><span>Администратор</span><code>admin</code></div>
+            <div class="account-row"><span>Сотрудник</span><code>employee</code></div>
+          </div>
+          <div class="login-warning"><span class="warning-index">!</span><p><strong>Только учебные данные.</strong> Не вводите реальные персональные сведения, инвентарные номера и служебную информацию.</p></div>
+        </aside>
+      </section>
+
+      <section id="appScreen" class="app-content" hidden>
+        <div id="storageAlert" class="alert alert-danger" role="alert" hidden>
+          <strong>Проблема с локальными данными</strong>
+          <span id="storageAlertText">Запись временно заблокирована, чтобы не перезаписать повреждённые данные. Проверьте резервную копию JSON и выполните восстановление в тестовом экземпляре.</span>
+        </div>
+
+        <div class="page-heading" data-reveal>
+          <div class="page-heading-copy">
+            <div class="eyebrow" id="pageEyebrow">01 / Реестр</div>
+            <h1 id="pageTitle">Оборудование</h1>
+            <p id="pageSubtitle">Просмотр и поиск демонстрационного перечня.</p>
+          </div>
+          <div class="heading-actions" id="equipmentActions">
+            <button class="button button-secondary" id="exportCsvBtn" type="button" title="Выгрузить список в CSV">Экспорт CSV <span aria-hidden="true">↗</span></button>
+            <button class="button button-primary" id="addEquipmentBtn" type="button"><span aria-hidden="true">＋</span> Добавить запись</button>
+          </div>
+        </div>
+
+        <nav class="main-nav" aria-label="Разделы приложения" data-reveal>
+          <button class="nav-item active" type="button" data-view="equipmentView"><span class="nav-index">01</span> Оборудование</button>
+          <button class="nav-item admin-only" type="button" data-view="journalView"><span class="nav-index">02</span> Журнал движения</button>
+          <button class="nav-item admin-only" type="button" data-view="backupView"><span class="nav-index">03</span> Резервирование</button>
+          <button class="nav-item" type="button" data-view="helpView"><span class="nav-index">04</span> Справка</button>
+        </nav>
+
+        <section id="equipmentView" class="view-panel" aria-labelledby="equipmentTitle">
+          <div class="stats-grid" aria-label="Сводка по оборудованию" data-reveal>
+            <article class="stat-card stat-card-primary"><span class="stat-label">Всего записей</span><strong id="statTotal">0</strong><span class="stat-foot">в демонстрационном перечне</span></article>
+            <article class="stat-card"><span class="stat-label">В эксплуатации</span><strong id="statActive">0</strong><span class="stat-foot">активное оборудование</span></article>
+            <article class="stat-card"><span class="stat-label">На складе</span><strong id="statWarehouse">0</strong><span class="stat-foot">не закреплено за кабинетом</span></article>
+            <article class="stat-card"><span class="stat-label">В ремонте / списано</span><strong id="statAttention">0</strong><span class="stat-foot">требует отдельного контроля</span></article>
+          </div>
+
+          <div class="panel table-panel" data-reveal>
+            <div class="panel-header">
+              <div><span class="section-kicker">Реестр / 01</span><h2 id="equipmentTitle">Перечень оборудования</h2><p class="muted">Записи хранятся в localStorage текущего браузерного профиля.</p></div>
+              <span class="result-count" id="resultCount">Показано 0 из 0</span>
+            </div>
+            <div class="toolbar">
+              <label class="search-box" for="searchInput"><span aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="Поиск по номеру, названию, месту…" aria-label="Поиск оборудования"></label>
+              <label class="filter-control"><span>Статус</span><select id="statusFilter" aria-label="Фильтр по статусу"><option>Все статусы</option></select></label>
+              <button class="button button-quiet" id="resetFiltersBtn" type="button">Сбросить</button>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table" id="equipmentTable">
+                <thead><tr><th>Инвентарный №</th><th>Наименование</th><th>Тип</th><th>Серийный №</th><th>Место</th><th>Ответственный</th><th>Статус</th><th>Дата ввода</th><th class="admin-column">Действие</th></tr></thead>
+                <tbody id="equipmentTbody"></tbody>
+              </table>
+            </div>
+                        <div id="emptyState" class="empty-state" hidden><span class="empty-icon" aria-hidden="true">⌕</span><strong>Записи не найдены</strong><p>Измените запрос или сбросьте фильтр статуса.</p></div>
+          </div>
+        </section>
+
+
+        <section id="journalView" class="view-panel" hidden aria-labelledby="journalTitle">
+          <div class="panel" data-reveal>
+            <div class="panel-header"><div><span class="section-kicker">Контроль операций / 02</span><h2 id="journalTitle">Журнал движения оборудования</h2><p class="muted">Фиксируются добавление и изменение статуса, места или ответственного.</p></div><span class="result-count" id="journalCount">0 записей</span></div>
+            <div class="toolbar"><label class="search-box" for="journalSearch"><span aria-hidden="true">⌕</span><input id="journalSearch" type="search" placeholder="Поиск по номеру, действию или пользователю…" aria-label="Поиск по журналу"></label></div>
+            <div class="table-wrap"><table class="data-table journal-table"><thead><tr><th>Дата и время</th><th>Инвентарный №</th><th>Действие</th><th>Пользователь</th><th>Комментарий</th></tr></thead><tbody id="journalTbody"></tbody></table></div>
+            <div id="journalEmpty" class="empty-state" hidden><strong>Записей пока нет</strong><p>Журнал заполнится после добавления или изменения оборудования.</p></div>
+          </div>
+        </section>
+
+        <section id="backupView" class="view-panel" hidden aria-labelledby="backupTitle">
+          <div class="two-column">
+            <article class="panel" data-reveal>
+              <span class="section-kicker">Экспорт / 03A</span><h2 id="backupTitle">Создание резервной копии</h2>
+              <p>Формируется JSON-файл с перечнем оборудования и журналом движения. Храните его отдельно от браузерных данных.</p>
+              <div class="info-list"><div><span>Ключ оборудования</span><code>equipmentData</code></div><div><span>Ключ журнала</span><code>movementLog</code></div><div><span>Текущая версия</span><strong>0.4</strong></div><div><span>Количество записей</span><strong id="backupEquipmentCount">0</strong></div></div>
+              <button class="button button-primary" id="createBackupBtn" type="button">Скачать копию JSON <span aria-hidden="true">↗</span></button>
+            </article>
+            <article class="panel panel-warning" data-reveal>
+              <span class="section-kicker">Импорт / 03B</span><h2>Восстановление данных</h2>
+              <p>Импорт заменяет текущий список и журнал данными из файла. Перед восстановлением создайте копию текущего состояния и используйте отдельный тестовый профиль браузера.</p>
+              <label class="field-label" for="backupFile">Файл резервной копии</label>
+              <input id="backupFile" type="file" accept=".json,application/json">
+              <div id="restoreMessage" class="form-message" role="status" aria-live="polite"></div>
+              <button class="button button-danger" id="restoreBtn" type="button" disabled>Проверить и восстановить</button>
+            </article>
+          </div>
+        </section>
+
+        <section id="helpView" class="view-panel" hidden aria-labelledby="helpTitle">
+          <div class="panel help-panel" data-reveal>
+            <span class="section-kicker">Справочная информация / 04</span><h2 id="helpTitle">Порядок работы</h2>
+            <p class="help-intro">Основные операции и ограничения учебной сборки.</p>
+            <div class="help-grid">
+              <article><span class="help-number">01</span><h3>Запуск</h3><p>Откройте <code>index.html</code> в Chrome или Яндекс.Браузере. Убедитесь, что отображается версия 0.4.</p></article>
+              <article><span class="help-number">02</span><h3>Поиск</h3><p>Введите инвентарный номер, наименование, серийный номер, место или ответственного. При необходимости выберите статус.</p></article>
+              <article><span class="help-number">03</span><h3>Добавление</h3><p>Операция доступна роли admin. Инвентарный номер должен быть уникальным и содержать русские буквы, цифры и дефис.</p></article>
+              <article><span class="help-number">04</span><h3>Изменение</h3><p>Администратор может изменить статус, место и ответственного. Списанные записи не редактируются и не удаляются.</p></article>
+              <article><span class="help-number">05</span><h3>Экспорт</h3><p>CSV предназначен для просмотра списка в табличном редакторе. JSON содержит данные для резервирования и восстановления.</p></article>
+  <article><span class="help-number">06</span><h3>Безопасность</h3><p>Используйте синтетические данные. Не вносите реальные Ф.И.О., номера, пароли и служебные сведения.</p></article>
+            </div>
+          </div>
+        </section>
+
+  <dialog id="equipmentDialog" class="modal">
+    <form id="equipmentForm" method="dialog" novalidate>
+      <div class="modal-header"><div><span class="section-kicker" id="dialogKicker">Новая запись</span><h2 id="dialogTitle">Добавление оборудования</h2></div><button class="icon-button" id="closeDialogBtn" type="button" aria-label="Закрыть">×</button></div>
+      <div id="dialogMessage" class="form-message" role="alert" aria-live="polite"></div>
+      <div class="form-grid">
+        <div class="form-field"><label for="inventoryNo">Инвентарный номер *</label><input id="inventoryNo" name="inventoryNo" required maxlength="20" placeholder="ПДН-0007"></div>
+        <div class="form-field"><label for="equipmentName">Наименование *</label><input id="equipmentName" name="name" required maxlength="100" placeholder="Сканер документов"></div>
+        <div class="form-field"><label for="equipmentType">Тип *</label><select id="equipmentType" name="type" required></select></div>
+        <div class="form-field"><label for="serialNo">Серийный номер</label><input id="serialNo" name="serialNo" maxlength="40" placeholder="DEMO-SN-0007"></div>
+        <div class="form-field"><label for="equipmentLocation">Место *</label><input id="equipmentLocation" name="location" required maxlength="50" placeholder="Кабинет 14"></div>
+        <div class="form-field"><label for="equipmentResponsible">Ответственный *</label><input id="equipmentResponsible" name="responsible" required maxlength="60" placeholder="Ответственный 2"></div>
+        <div class="form-field"><label for="equipmentStatus">Статус *</label><select id="equipmentStatus" name="status" required></select></div>
+        <div class="form-field"><label for="dateIn">Дата ввода *</label><input id="dateIn" name="dateIn" type="date" required></div>
+        <div class="form-field form-field-wide"><label for="changeComment">Комментарий к операции (необязательно)</label><textarea id="changeComment" name="comment" maxlength="250" rows="2" placeholder="Например: перевод в ремонт после проверки"></textarea></div>
+      </div>
+      <div id="editNotice" class="alert alert-info" hidden>В режиме изменения доступны только статус, место и ответственное лицо. Инвентарный номер и первоначальные сведения не редактируются.</div>
+      <div class="modal-actions"><button class="button button-quiet" id="cancelDialogBtn" type="button">Отмена</button><button class="button button-primary" id="saveEquipmentBtn" type="submit">Сохранить</button></div>
+    </form>
+  </dialog>
+
+  <div id="toastRegion" class="toast-region" aria-live="polite" aria-atomic="true"></div>
+  <script src="js/motion.js"></script>
+  <script src="js/core.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
